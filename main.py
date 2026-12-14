@@ -1,3 +1,10 @@
+"""
+Ponto de entrada da API REST do Copiloto de Ronda
+Define os contratos de dados (Pydantic)
+Expõe os endpoints HTTP via FastAPI
+"""
+
+
 from fastapi import FastAPI
 from checker import verificar_pastas
 from datetime import datetime
@@ -16,6 +23,7 @@ class OcorrenciaRonda(BaseModel):
     descricao: str = Field (min_length=5)
     minutos_para_aula: int = Field (ge=0)
 
+#Mapeamento de funções para rotas HTTP
 @app.get("/")
 def health_check() -> dict:
     return {"status": "online", "servico": "Copiloto de Ronda TI"}
